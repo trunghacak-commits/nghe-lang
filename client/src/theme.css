@@ -124,21 +124,38 @@ form.searchbar { display: flex; gap: 20px; width: 100%; max-width: 1376px; margi
 
 /* clip-path cắt lớp nền cố định theo khung của mục này, nên nền làng đứng yên và khớp với nền chung. */
 .villages { position: relative; clip-path: inset(0); }
-.villages-in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); max-width: 1376px; margin-inline: auto; padding: 88px 32px; }
-.villages-list { display: flex; flex-direction: column; padding: 40px 44px; background: var(--glass); }
-.villages-list h2 { margin-bottom: 26px; color: var(--cream-2); font: 400 20px/1.5 var(--body); }
-.villages-list :is(button, a) {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 20px; min-height: 0; padding: 11px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
-  background: none; color: var(--cream); box-shadow: none; font: 400 18px/1.5 var(--body); text-align: left; text-decoration: none;
-}
-.villages-list button:hover:not(:disabled) { background: none; color: var(--brass-2); }
-.villages-list button:active:not(:disabled) { transform: none; }
-.villages-list button[aria-pressed='true'] { color: var(--brass); }
-.villages-list b { font: 400 33px/1.25 var(--display); }
-.villages-photo { position: relative; min-height: 640px; overflow: hidden; background: #342018; }
-.villages-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.villages-photo > div { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 26px 34px; background: rgb(33 19 13 / 0.88); }
-.villages-photo p { max-width: 28em; }
+.villages-in { position: relative; max-width: 1376px; margin-inline: auto; padding: 80px 32px 92px; }
+.villages h2 { margin-bottom: 30px; font-size: 38px; }
+/* Bộ cửa bức bàn: xà trên, bảy cánh, ngưỡng cửa. Ảnh rộng cố định nên không co giãn trong lúc cánh cửa mở. */
+.lintel, .sill { background: #2a170e; }
+.lintel { display: flex; align-items: center; justify-content: space-evenly; height: 47px; border-bottom: 3px solid #160b06; }
+.lintel svg { width: 28px; }
+.lintel circle { fill: #3f2718; stroke: #d3a24a; stroke-width: 1.5; }
+.lintel path { fill: #d3a24a; }
+.sill { height: 25px; border-top: 3px solid #160b06; }
+.doors { display: flex; gap: 5px; height: 620px; padding-inline: 12px; background: #1b0e08; }
+.door { position: relative; display: flex; flex: 1 1 0; flex-direction: column; min-width: 0; overflow: hidden; background: #3b2417; }
+.door.open { flex-grow: 4.6; }
+.door-photo { position: relative; flex: 1; margin: 8px 8px 0; overflow: hidden; }
+.door-photo img { position: absolute; top: 0; left: 50%; width: 640px; max-width: none; height: 100%; margin-left: -320px; object-fit: cover; }
+.door-photo::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #3b2417 0 6px, #24130b 6px 8px, transparent 8px 23px); }
+.door:hover .door-photo::after { opacity: 0.45; }
+.door.open .door-photo::after { opacity: 0; }
+.door-board { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; height: 176px; margin: 8px 6px; padding: 18px 9px; border: 1px solid #5c3c28; background: #321d12; }
+.door button { display: flex; flex: 1; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 4px 16px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--cream); box-shadow: none; font: 400 18px/1.15 var(--body); text-align: left; }
+.door button:hover:not(:disabled) { background: none; }
+.door button:active:not(:disabled) { transform: none; }
+.door button::after { content: ''; position: absolute; inset: 0; }
+.door button:focus-visible { outline: 0; }
+.door button:focus-visible::after { outline: 2px solid var(--brass); outline-offset: -4px; }
+.door b { width: min-content; font: 400 24px/1.25 var(--display); }
+.door span { color: var(--cream-2); }
+.door.open .door-board { padding-inline: 20px; }
+.door.open button { flex: none; flex-direction: row; align-items: baseline; justify-content: flex-start; font-size: 21px; cursor: default; }
+.door.open b { width: auto; color: var(--brass); font-size: 40px; line-height: 1.15; white-space: nowrap; }
+.door-more { display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 19px; line-height: 1.3; }
+.door-more p { max-width: 17em; }
+.door-more .btn { position: relative; z-index: 1; flex: none; }
 .shelf-section { display: grid; gap: 32px; padding-block: 96px 104px; }
 .shelf-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px; font-size: 19px; }
 .story { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); background: var(--dawn); color: var(--wood); }
@@ -289,8 +306,36 @@ form.stage-form { gap: 44px; }
 
 @keyframes appear { from { opacity: 0; } }
 [data-motion='on'] {
-  & .villages-photo img { animation: appear 0.6s; }
+  & .door { transition: flex-grow 0.6s cubic-bezier(0.3, 0.7, 0.2, 1); }
+  & .door-photo::after { transition: opacity 0.5s; }
+  & .door-more { animation: appear 0.6s; }
   & .drop-in, & .searchbar { animation: appear 0.18s; }
+}
+
+@media (max-width: 1400px) {
+  .door.open { flex-grow: 3.5; }
+  .door b { font-size: 22px; }
+  .door button { font-size: 17px; }
+  .door-board { height: 212px; }
+  .door.open .door-board { padding-inline: 16px; }
+  .door.open b { font-size: 34px; }
+  .door-more { flex-direction: column; align-items: flex-start; gap: 14px; }
+}
+/* Bảy cánh không còn đủ chỗ cho tên làng: xếp chồng, mỗi cánh một hàng, cánh mở có ảnh nằm trên */
+@media (max-width: 1180px) {
+  .doors { flex-direction: column; height: auto; padding-block: 5px; }
+  .door, .door.open { flex: none; }
+  .door { flex-direction: row-reverse; }
+  .door.open { flex-direction: column; }
+  .door-photo { flex: 0 0 123px; margin: 6px 8px 6px 0; }
+  .door.open .door-photo { flex: none; height: 420px; margin: 8px 8px 0; }
+  .door.open .door-photo img { left: 0; width: 100%; margin: 0; }
+  .door-board, .door.open .door-board { flex: 1; height: auto; padding: 12px 16px; }
+  .door.open .door-board { gap: 12px; padding-block: 16px; }
+  .door button { flex-direction: row; align-items: center; justify-content: space-between; min-height: 44px; font-size: 18px; }
+  .door b { width: auto; font-size: 25px; }
+  .door-more { flex-direction: row; align-items: center; font-size: 19px; }
+  .door-more p { max-width: none; }
 }
 
 @media (max-width: 1100px) {
@@ -423,7 +468,7 @@ form.stage-form { gap: 44px; }
   .hero .frame > div { gap: 16px; width: 100%; }
   .hero h1 { font-size: 36px; }
   .hero p { font-size: 18px; }
-  .feature, .paying, .story, .villages-in, .piece, .shop, .help { grid-template-columns: minmax(0, 1fr); }
+  .feature, .paying, .story, .piece, .shop, .help { grid-template-columns: minmax(0, 1fr); }
   .feature { gap: 28px; padding-block: 48px; }
   .feature > div { gap: 28px; }
   .feature-photo img { height: 520px; }
@@ -431,13 +476,14 @@ form.stage-form { gap: 44px; }
   .feature-photo span { bottom: 18px; left: 20px; }
   .feature-text h2, .paying h2 { font-size: 31px; }
   .feature-side { width: 100%; }
-  .villages-in { padding: 0; }
-  .villages-photo { order: -1; min-height: 460px; }
-  .villages-photo > div { display: none; }
-  .villages-list { padding: 26px 16px 20px; background: var(--dawn); }
-  .villages-list h2 { margin-bottom: 8px; color: #675040; font-size: 18px; }
-  .villages-list a { min-height: 52px; padding: 9px 0; border-color: #cbb797; color: var(--wood); }
-  .villages-list b { font-size: 24px; line-height: 1.2; }
+  .villages-in { padding: 48px 0 0; }
+  .villages h2 { margin: 0 16px 20px; font-size: 28px; }
+  .door-photo { flex-basis: 100px; }
+  .door button, .door.open button { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+  .door b { font-size: 24px; }
+  .door-more { flex-wrap: wrap; font-size: 18px; }
+  .door-more .btn { width: 100%; }
+  .door.open .door-photo { height: 300px; }
   .shelf, .shelf.five, .shelf.four, .shelf.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .shelf.five li, .shelf.five li:nth-child(n + 4) { grid-column: auto; }
   .shelf.five li:nth-child(5) { display: none; }

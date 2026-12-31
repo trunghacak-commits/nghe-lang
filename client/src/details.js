@@ -3,13 +3,13 @@
 
 // Thứ tự này là thứ tự hiện ở trang chủ. Nền của mỗi làng: /photos/nen-<id>.webp, đã làm mờ và chỉnh tối sẵn.
 export const VILLAGES = [
-  { id: 'bat-trang', name: 'Bát Tràng', craft: 'Ceramics', place: 'south-east of central Hanoi, on the Red River', photo: '/photos/battrang.webp', focus: '50% 40%', alt: 'Shelves of unfired pots in a workshop', line: 'Unfired pots wait on every shelf until the kiln is full.' },
-  { id: 'van-phuc', name: 'Vạn Phúc', craft: 'Silk', place: 'in the south-west of Hanoi', photo: '/photos/weaver.webp', alt: 'A weaver setting threads on a loom', line: 'Hundreds of threads are set by hand before the loom moves.' },
-  { id: 'ha-thai', name: 'Hạ Thái', craft: 'Lacquer', place: 'in the south of Hanoi', photo: '/photos/goldbowl.webp', focus: '75% 50%', alt: 'Gold-painted lacquer bowls', line: 'Thin coats, each one dried and rubbed smooth before the next.' },
-  { id: 'ngu-xa', name: 'Ngũ Xã', craft: 'Bronze', place: 'beside Trúc Bạch Lake in central Hanoi', photo: '/photos/bronze.webp', focus: '35% 50%', alt: 'Molten bronze being poured', line: 'Molten bronze goes into a clay mould in a single pour.' },
-  { id: 'chuyen-my', name: 'Chuyên Mỹ', craft: 'Mother-of-pearl', place: 'in the south of Hanoi', photo: '/photos/pearl.webp', alt: 'Slivers of shell being set into carved wood', line: 'Each sliver of shell is cut to shape and set into the wood.' },
-  { id: 'quat-dong', name: 'Quất Động', craft: 'Embroidery', place: 'in the south of Hanoi', photo: '/photos/embhands.webp', alt: 'Hands embroidering on a round frame', line: 'Close shades of thread, laid side by side, make the colour turn.' },
-  { id: 'phu-vinh', name: 'Phú Vinh', craft: 'Rattan', place: 'in the south-west of Hanoi', photo: '/photos/baskethands.webp', alt: 'Hands weaving split cane', line: 'Split cane is soaked until it bends without breaking.' },
+  { id: 'bat-trang', name: 'Bát Tràng', craft: 'Ceramics', place: 'south-east of central Hanoi, on the Red River', photo: '/photos/battrang.webp', focus: '50% 38%', alt: 'Shelves of unfired pots in a workshop', line: 'Unfired pots wait on every shelf until the kiln is full.' },
+  { id: 'van-phuc', name: 'Vạn Phúc', craft: 'Silk', place: 'in the south-west of Hanoi', photo: '/photos/weaver.webp', focus: '50% 38%', alt: 'A weaver setting threads on a loom', line: 'Hundreds of threads are set by hand before the loom moves.' },
+  { id: 'ha-thai', name: 'Hạ Thái', craft: 'Lacquer', place: 'in the south of Hanoi', photo: '/photos/goldbowl.webp', focus: '78% 50%', alt: 'Gold-painted lacquer bowls', line: 'Thin coats, each one dried and rubbed smooth before the next.' },
+  { id: 'ngu-xa', name: 'Ngũ Xã', craft: 'Bronze', place: 'beside Trúc Bạch Lake in central Hanoi', photo: '/photos/bronze.webp', focus: '8% 50%', alt: 'Molten bronze being poured', line: 'Molten bronze goes into a clay mould in a single pour.' },
+  { id: 'chuyen-my', name: 'Chuyên Mỹ', craft: 'Mother-of-pearl', place: 'in the south of Hanoi', photo: '/photos/pearl.webp', focus: '46% 50%', alt: 'Slivers of shell being set into carved wood', line: 'Each sliver of shell is cut to shape and set into the wood.' },
+  { id: 'quat-dong', name: 'Quất Động', craft: 'Embroidery', place: 'in the south of Hanoi', photo: '/photos/embhands.webp', focus: '50% 42%', alt: 'Hands embroidering on a round frame', line: 'Close shades of thread, laid side by side, make the colour turn.' },
+  { id: 'phu-vinh', name: 'Phú Vinh', craft: 'Rattan', place: 'in the south-west of Hanoi', photo: '/photos/baskethands.webp', focus: '58% 50%', alt: 'Hands weaving split cane', line: 'Split cane is soaked until it bends without breaking.' },
 ]
 export const DEFAULT_VILLAGE = 'bat-trang' // nền chung của cả web
 
