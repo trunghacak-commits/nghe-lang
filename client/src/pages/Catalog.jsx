@@ -5,7 +5,7 @@ import { VILLAGES, detailsOf, keyOf, rankOf, titleOf } from '../details.js'
 import { price } from '../format.js'
 import { flyToCart, useMorph } from '../motion.js'
 import { useStore } from '../store.jsx'
-import { Backdrop, useNarrow } from '../ui.jsx'
+import { Backdrop } from '../ui.jsx'
 
 // Chỉ báo số còn lại khi sắp hết, để khách kịp quyết định.
 const stockFlag = (p) => (p.available === 0 ? 'Sold out' : p.available <= 3 ? `Only ${p.available} left` : null)
@@ -29,28 +29,39 @@ function Tile({ product: p, wide }) {
   )
 }
 
+// Mắt cửa: hai núm tròn chạm trên xà của cửa nhà cổ.
+const Boss = () => <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="12.5" /><path d="M14 3.5a5.25 5.25 0 0 1 0 10.5a5.25 5.25 0 0 0 0 10.5a10.5 10.5 0 0 1 0-21z" /></svg>
+
+// Bộ cửa bức bàn bảy cánh: cửa đóng thì trên là song, dưới là ván ghi tên làng; bấm cánh nào cánh đó mở rộng ra.
+// Màn hình hẹp thì bảy cánh xếp chồng (xem .doors trong theme.css).
 function VillagePicker() {
   const [at, setAt] = useState(0)
-  const narrow = useNarrow()
-  const village = VILLAGES[at]
+  const doors = useRef(null)
+  const open = (i) => {
+    setAt(i)
+    // Xếp chồng: cánh đang mở ở trên khép lại sẽ kéo cánh vừa bấm lên, có khi khuất khỏi màn hình.
+    requestAnimationFrame(() => {
+      if (doors.current && getComputedStyle(doors.current).flexDirection === 'column') doors.current.children[i].scrollIntoView({ block: 'nearest' })
+    })
+  }
   return (
     <section className="villages" id="villages">
-      <Backdrop village={village.id} />
+      <Backdrop village={VILLAGES[at].id} />
       <div className="villages-in">
-        <div className="villages-list">
-          <h2>Seven villages. Choose one to see its craft.</h2>
-          {VILLAGES.map((v, i) => {
-            const text = <><b>{v.name}</b><span>{v.craft}</span></>
-            // Trên điện thoại ảnh nằm khuất phía trên danh sách, nên bấm là sang thẳng hàng của làng đó.
-            return narrow
-              ? <Link key={v.id} to={`/shop?village=${v.id}`}>{text}</Link>
-              : <button type="button" key={v.id} aria-pressed={i === at} onClick={() => setAt(i)}>{text}</button>
-          })}
+        <h2>Seven villages. Choose one to see its craft.</h2>
+        <div className="lintel" aria-hidden="true"><Boss /><Boss /></div>
+        <div className="doors" ref={doors}>
+          {VILLAGES.map((v, i) => (
+            <div key={v.id} className={i === at ? 'door open' : 'door'}>
+              <div className="door-photo"><img src={v.photo} alt={i === at ? v.alt : ''} loading="lazy" style={{ objectPosition: v.focus }} /></div>
+              <div className="door-board">
+                <button type="button" aria-expanded={i === at} onClick={() => open(i)}><b>{v.name}</b><span>{v.craft}</span></button>
+                {i === at && <div className="door-more"><p>{v.line}</p><Link className="btn line" to={`/shop?village=${v.id}`}>Shop {v.name}</Link></div>}
+              </div>
+            </div>
+          ))}
         </div>
-        <div className="villages-photo">
-          <img key={village.id} src={village.photo} alt={village.alt} style={{ objectPosition: village.focus }} />
-          <div><p aria-live="polite">{village.line}</p><Link className="btn line" to={`/shop?village=${village.id}`}>Shop {village.name}</Link></div>
-        </div>
+        <div className="sill" aria-hidden="true" />
       </div>
     </section>
   )
